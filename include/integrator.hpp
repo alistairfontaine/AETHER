@@ -27,7 +27,8 @@ public:
     explicit SymplecticIntegrator(const SimConfig& cfg = {});
 
     // Initializes initial accelerations and baseline total energy E0
-    void initialize(ParticleArena& arena, BarnesHutOctree& tree);
+    void initialize(ParticleArena& arena, BarnesHutOctree& tree,
+                    double start_time = 0.0, std::size_t start_ticks = 0);
 
     // Advances the universe by one symplectic Velocity Verlet (Leapfrog) step
     void step(ParticleArena& arena, BarnesHutOctree& tree);

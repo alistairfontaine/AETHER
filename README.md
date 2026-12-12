@@ -13,7 +13,9 @@
 ## Quick Start
 ```bash
 make
-./bin/aether --stars 4000 --ticks 180
+./bin/aether --preset collision --stars 4000 --ticks 180 --pitch 25
+./bin/aether --preset bigbang --stars 3000 --ticks 120 --pitch 35
+./bin/aether --load output/universe_final.aether --ticks 100
 ```
 
 To run the automated physics, multipole accuracy, and binary serialization test suite:

@@ -20,3 +20,8 @@
 - [x] Zero-dependency high-contrast `.ppm` deep-space snapshot exporter & custom `.aether` binary serialization
 - [x] Automated verification suite (`tests/test_physics.cpp`) & operator documentation (`README.md`, `docs/`)
 
+## Phase 5: V2 Multi-Preset Cosmology, 3D Camera Tilt & Checkpoint Resumption [COMPLETED]
+- [x] Cosmic initial-condition presets (`--preset collision`, `bigbang`, `cluster`)
+- [x] 3D camera yaw/pitch projection (`--yaw`, `--pitch`) for inclined galactic disk visualization
+- [x] Checkpoint continuation (`--load <file.aether>`) to resume long-running simulations
+

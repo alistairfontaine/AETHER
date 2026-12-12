@@ -5,9 +5,10 @@ namespace aether {
 
 SymplecticIntegrator::SymplecticIntegrator(const SimConfig& cfg) : cfg_(cfg) {}
 
-void SymplecticIntegrator::initialize(ParticleArena& arena, BarnesHutOctree& tree) {
-    time_ = 0.0;
-    ticks_ = 0;
+void SymplecticIntegrator::initialize(ParticleArena& arena, BarnesHutOctree& tree,
+                                      double start_time, std::size_t start_ticks) {
+    time_ = start_time;
+    ticks_ = start_ticks;
     tree.build(arena);
     tree.compute_all_accelerations(arena, cfg_.G, cfg_.theta, cfg_.softening);
 
@@ -15,6 +16,7 @@ void SymplecticIntegrator::initialize(ParticleArena& arena, BarnesHutOctree& tre
     initial_energy_ = e0.total;
     has_baseline_ = true;
 }
+
 
 void SymplecticIntegrator::step(ParticleArena& arena, BarnesHutOctree& tree) {
     if (!has_baseline_) {

@@ -42,8 +42,10 @@ void UniverseRenderer::render_terminal(const ParticleArena& arena,
 
     const std::size_t n = arena.count();
     for (std::size_t i = 0; i < n; ++i) {
-        double nx = (arena.px[i] + view_radius_) / (2.0 * view_radius_);
-        double ny = (arena.py[i] + view_radius_) / (2.0 * view_radius_);
+        double proj_x = 0.0, proj_y = 0.0;
+        project_3d(arena.px[i], arena.py[i], arena.pz[i], proj_x, proj_y);
+        double nx = (proj_x + view_radius_) / (2.0 * view_radius_);
+        double ny = (proj_y + view_radius_) / (2.0 * view_radius_);
 
         if (nx < 0.0 || nx >= 1.0 || ny < 0.0 || ny >= 1.0) continue;
 
@@ -120,8 +122,10 @@ bool UniverseRenderer::export_ppm(const std::string& filepath,
 
     const std::size_t n = arena.count();
     for (std::size_t i = 0; i < n; ++i) {
-        double nx = (arena.px[i] + view_radius_) / (2.0 * view_radius_);
-        double ny = (arena.py[i] + view_radius_) / (2.0 * view_radius_);
+        double proj_x = 0.0, proj_y = 0.0;
+        project_3d(arena.px[i], arena.py[i], arena.pz[i], proj_x, proj_y);
+        double nx = (proj_x + view_radius_) / (2.0 * view_radius_);
+        double ny = (proj_y + view_radius_) / (2.0 * view_radius_);
         if (nx < 0.0 || nx >= 1.0 || ny < 0.0 || ny >= 1.0) continue;
 
         std::size_t px = static_cast<std::size_t>(nx * static_cast<double>(img_width));
