@@ -1,0 +1,6 @@
+bin/
+output/
+*.o
+*.ppm
+*.aether
+
